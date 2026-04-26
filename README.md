@@ -28,6 +28,38 @@ Config highlights:
 
 Economy notes: If Vault is present with a registered economy provider, all balances and transactions go through Vault. Otherwise, a built-in SQLite coin system is used with balances starting at 0. The kill reward, broadcast, and ENTITY_ENDER_DRAGON_DEATH sound to the killer fire atomically after the bounty is claimed.
 
+## Source Prompt
+
+This plugin was generated from the following single prompt in genesix Blocks:
+
+> Create a Minecraft plugin called "BountyHunter" with the following features:
+>
+> Core mechanic: Players can place bounties on other players using in-game currency. When a bounty target is killed by another player, the killer collects the bounty reward. Multiple bounties on the same target merge into a single total — the killer receives the full merged amount. Bounties persist until the target is killed; placers cannot cancel bounties.
+>
+> Commands:
+> /bounty set <player> <amount> — place a bounty on a player (minimum 100 coins)
+> /bounty list — opens a paginated GUI showing all active bounties sorted by reward amount
+> /bounty top — shows the top 5 bounty hunters by total bounties collected
+> /bounty check <player> — shows the current bounty on a specific player
+> /bounty balance — shows the player's current balance
+>
+> GUI: The bounty list should be a chest inventory GUI with player heads showing the target's name, bounty amount, and who placed it. Clicking a head shows more details. If there are more than 45 active bounties, paginate with forward/back navigation buttons.
+>
+> Economy: Use Vault as a soft dependency. If Vault and an economy provider are installed, use them for all balance operations. If Vault is not present, fall back to a built-in SQLite-backed coin system where new players start with 0 coins. The plugin must work in both modes without any configuration — detect Vault on startup and choose automatically.
+>
+> Events:
+> When a player with a bounty is killed, broadcast a server-wide message.
+> When a bounty is placed, notify the target.
+> Play an ender dragon death sound to the killer when they collect a bounty.
+>
+> Config options: minimum bounty amount, maximum bounty amount, bounty tax percentage (deducted at placement, removed from economy), whether to allow self-bounties
+>
+> Messages: All player-facing messages should be configurable in a messages section in config.yml.
+>
+> Permissions: bounty.set, bounty.list, bounty.top, bounty.admin
+>
+> Data storage: SQLite for persistent bounty data and leaderboard stats. Coin balances stored in SQLite only when Vault is not available.
+
 ## Building
 
 Requires Java 21.
