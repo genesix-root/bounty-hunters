@@ -1,0 +1,37 @@
+name: BountyHunter
+main: app.genesix.blocks.bountyhunter.BountyHunter
+version: '${version}'
+api-version: '1.21'
+description: Place and collect bounties on players with Vault or built-in economy
+authors:
+  - genesix Blocks
+website: https://blocks.genesix.app
+load: POSTWORLD
+
+softdepend:
+  - Vault
+
+commands:
+  bounty:
+    description: Bounty hunter commands
+    usage: /<command> <subcommand>
+
+permissions:
+  bounty.set:
+    description: Place a bounty on a player
+    default: true
+  bounty.list:
+    description: View the active bounty list GUI
+    default: true
+  bounty.top:
+    description: View top bounty hunters
+    default: true
+  bounty.check:
+    description: Check the bounty on a player
+    default: true
+  bounty.balance:
+    description: Check your coin balance
+    default: true
+  bounty.admin:
+    description: Admin override for bounty commands
+    default: op

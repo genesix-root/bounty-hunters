@@ -1,0 +1,39 @@
+# BountyHunter Configuration
+
+# Minimum coins required to place a bounty
+minimum-bounty-amount: 100
+
+# Maximum coins allowed for a single bounty placement
+maximum-bounty-amount: 100000
+
+# Percentage of bounty amount deducted as tax at placement (0 = no tax)
+# Tax is burned (not given to anyone)
+bounty-tax-percentage: 0.0
+
+# Whether players can place bounties on themselves
+allow-self-bounties: false
+
+messages:
+  prefix: "<gray>[<gold>BountyHunter</gold>]</gray> "
+  bounty-set: "<green>Placed a bounty of <gold>{amount}</gold> coins on <white>{target}</white>!"
+  bounty-set-tax: "<green>Placed bounty of <gold>{amount}</gold> coins on <white>{target}</white>. Tax: <red>{tax}</red> coins."
+  bounty-notified: "<yellow>A bounty of <gold>{amount}</gold> coins has been placed on you by <white>{placer}</white>!"
+  bounty-collected: "<green>You collected a bounty of <gold>{amount}</gold> coins by killing <white>{target}</white>!"
+  bounty-broadcast: "<gold><bold>BOUNTY CLAIMED!</bold></gold> <white>{killer}</white> <gray>eliminated</gray> <white>{target}</white> <gray>and claimed</gray> <gold>{amount}</gold> <gray>coins!"
+  no-bounty: "<yellow>{target} has no active bounty."
+  bounty-check: "<yellow>{target} has a bounty of <gold>{amount}</gold> coins."
+  balance: "<yellow>Your balance: <gold>{balance}</gold> coins."
+  insufficient-funds: "<red>Insufficient funds. You need <gold>{amount}</gold> coins but have <gold>{balance}</gold>."
+  min-bounty: "<red>Minimum bounty is <gold>{min}</gold> coins."
+  max-bounty: "<red>Maximum bounty is <gold>{max}</gold> coins."
+  self-bounty-denied: "<red>You cannot place a bounty on yourself."
+  player-not-found: "<red>Player <white>{player}</white> not found."
+  top-header: "<gold><bold>Top Bounty Hunters:</bold></gold>"
+  top-entry: "<gray>{rank}. <white>{hunter}</white> - <gold>{amount}</gold> coins collected"
+  top-empty: "<yellow>No bounty hunters yet."
+  bounty-list-empty: "<yellow>There are no active bounties."
+  no-permission: "<red>You don't have permission to use this command."
+  must-be-player: "<red>This command can only be used by players."
+  invalid-amount: "<red>Invalid amount. Please enter a positive number."
+  gui-title: "Active Bounties"
+  gui-click-info: "<yellow>{target}: <gold>{amount}</gold> coins | <gray>{count} placer(s)"
